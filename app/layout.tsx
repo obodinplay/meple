@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 
@@ -23,7 +24,28 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="relative isolate flex min-h-screen flex-col items-center justify-center font-sans">
+        <video
+          className="absolute inset-0 -z-20 h-full w-full object-cover"
+          src="https://cdn.imgchest.com/files/898aa3c76823.mp4"
+          autoPlay
+          loop
+          muted
+          playsInline
+          aria-hidden="true"
+        />
+        <div className="absolute inset-0 -z-10 bg-black/45" aria-hidden="true" />
+        <Image
+          src="/logo1.png"
+          alt="Verdant"
+          width={144}
+          height={96}
+          sizes="(min-width: 640px) 144px, 108px"
+          loading="eager"
+          className="absolute left-4 top-4 h-auto w-[108px] sm:left-6 sm:top-6 sm:w-36"
+        />
+        {children}
+      </body>
     </html>
   );
 }
